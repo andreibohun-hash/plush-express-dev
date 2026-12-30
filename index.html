@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="rail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#071c39">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plush Express">
+<meta property="og:image" content="https://andreibohun-hash.github.io/plush-express-dev/assets/ui/og.jpg">
+<meta name="description" content="Find the right seat for every little passenger on a snowy night.">
+<meta name="robots" content="noindex"><title>DEV · Plush Express</title>
+<link rel="icon" href="assets/ui/icon.png">
+<link rel="apple-touch-icon" href="assets/ui/icon.png">
+<link rel="preload" href="assets/ui/cover.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/ui/sofia-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js-e0d7a29c29/ui.css">
+<link rel="modulepreload" href="js-e0d7a29c29/game-AJGZWNCL.js">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="playIcon" viewBox="0 0 32 32"><path d="M7.5 5.2q0-3.4 3-1.6l17.8 10.6q2.8 1.8 0 3.6L10.5 28.4q-3 1.8-3-1.6Z"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 32 32"><rect x="6" y="5" width="7.5" height="22" rx="2.1"/><rect x="18.5" y="5" width="7.5" height="22" rx="2.1"/></symbol>
+<symbol id="speaker" viewBox="0 0 32 32"><path d="M3 11h5l7-6q2-1 2 1v20q0 2-2 1l-7-6H3q-1 0-1-2v-6q0-2 1-2Z"/><path d="M21 11q5 5 0 10M25 7q9 9 0 18" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></symbol>
+<symbol id="silent" viewBox="0 0 32 32"><path d="M3 11h5l7-6q2-1 2 1v20q0 2-2 1l-7-6H3q-1 0-1-2v-6q0-2 1-2Z"/><path d="M21 12l8 8m-8 0 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="skipIcon" viewBox="0 0 32 32"><use href="#playIcon" x="-4"/><rect x="24" y="4" width="4.3" height="24" rx="1"/></symbol>
+<symbol id="chevron" viewBox="0 0 32 32"><path d="M10 6l12 10-12 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="trophy" viewBox="0 0 32 32"><path d="M16 1l4.8 9.1L31 12l-7.5 7.3 1.8 10.5-9.3-5-9.3 5 1.8-10.5L1 12l10.2-1.9Z"/></symbol>
+</defs>
+</svg>
+<main id="app">
+<canvas id="world" aria-label="The station" tabindex="0"></canvas>
+<section id="cinema" hidden><div id="barT"></div><div id="barB"></div><h2 id="chapter"></h2>
+<button class="chip" id="skip">Skip <svg><use href="#skipIcon"/></svg></button></section>
+<section id="hud" hidden>
+<header>
+<button id="pause" class="round" aria-label="Pause"><svg><use href="#pauseIcon"/></svg></button>
+<div id="score"><div class="seal"><svg><use href="#trophy"/></svg></div>
+<div class="numbers"><b id="scoreN">0</b><span>/</span><b id="scoreD">0</b></div><div id="fill"><i></i></div></div>
+</header>
+<div id="aim"></div><div id="message" hidden></div>
+<div id="guide" hidden><img alt=""><svg><use href="#chevron"/></svg></div>
+<footer>
+<div id="pad"><i></i><b></b></div>
+<div id="belt"></div>
+<div role="button" aria-label="Action" id="action"><div id="well"><img id="icon" alt=""><b id="verb">Pick up</b></div></div>
+</footer></section>
+<section id="win" hidden><div id="won"><div id="wonStars"><svg><use href="#trophy"/></svg><svg><use href="#trophy"/></svg><svg><use href="#trophy"/></svg></div><h1></h1><p></p></div>
+<button id="next" class="main"><span>Next</span> <svg><use href="#chevron"/></svg></button></section>
+<section id="pauseLayer" hidden>
+<div class="panel"><div id="tag"></div><h2>Paused</h2>
+<div id="soundRow"><button class="setting" id="soundPause">Sound on</button><button class="setting" id="haptic">Vibration on</button></div>
+<button id="resume" class="main"><svg><use href="#playIcon"/></svg> Resume</button>
+<button id="restart" class="plain">Restart level</button></div></section>
+<section id="cover">
+<img id="keyart" src="assets/ui/cover.webp" alt="" fetchpriority="high">
+<div id="shade"></div>
+<img id="title" src="assets/ui/logo.webp" alt="Plush Express" fetchpriority="high">
+<div id="start"><button class="main" id="begin"><svg><use href="#playIcon"/></svg> <span>Play</span></button><div id="loader"><i></i></div></div>
+<button id="soundTitle" class="round" aria-label="Sound on"><svg><use href="#speaker"/></svg></button>
+</section>
+<section id="error" hidden><div class="panel"><h2>Just a moment</h2><p></p><button class="main" id="again">Try again</button></div></section>
+</main>
+<script type="module" src="js-e0d7a29c29/boot.js"></script>
+</body></html>

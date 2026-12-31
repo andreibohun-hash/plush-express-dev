@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="assets/ui/icon.png">
 <link rel="preload" href="assets/ui/cover.webp" as="image" fetchpriority="high">
 <link rel="preload" href="assets/ui/sofia-lat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="js-e0d7a29c29/ui.css">
-<link rel="modulepreload" href="js-e0d7a29c29/game-AJGZWNCL.js">
+<link rel="stylesheet" href="js-24d630fdbf/ui.css">
+<link rel="modulepreload" href="js-24d630fdbf/game-AJGZWNCL.js">
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -62,5 +62,25 @@
 </section>
 <section id="error" hidden><div class="panel"><h2>Just a moment</h2><p></p><button class="main" id="again">Try again</button></div></section>
 </main>
-<script type="module" src="js-e0d7a29c29/boot.js"></script>
+<script>
+{
+  const app=document.getElementById('app'),play=document.getElementById('begin'),volume=document.getElementById('soundTitle');
+  play.onclick=()=>{
+    if(app.playEarly)return;
+    app.playEarly=true;
+    play.blur();play.querySelector('span').textContent='Loading…';
+    try{
+      const Context=window.AudioContext||window.webkitAudioContext;
+      app.earlyAudio=new Context({latencyHint:'interactive'});
+      app.earlyAudio.resume().catch(()=>{});
+    }catch{}
+  };
+  volume.onclick=()=>{
+    app.muteEarly=!app.muteEarly;
+    volume.querySelector('use').setAttribute('href',app.muteEarly?'#silent':'#speaker');
+    volume.setAttribute('aria-label',app.muteEarly?'Sound off':'Sound on');
+  };
+}
+</script>
+<script type="module" src="js-24d630fdbf/boot.js" onerror="document.getElementById('error').hidden=false"></script>
 </body></html>
